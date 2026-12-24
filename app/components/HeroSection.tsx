@@ -85,7 +85,7 @@ export default function HeroSection() {
 
               <a
                 href="#projects"
-                className="block rounded-2xl border border-[#8FA28A] bg-[#C7D3C0]/55 p-4 shadow-sm transition-transform duration-200 hover:-translate-y-0.5"
+                className="block rounded-2xl border border-[#8FA28A] bg-[#C7D3C0]/55 p-4 shadow-[0_14px_34px_-12px_rgba(11,9,9,0.16)] transition-transform duration-200 hover:-translate-y-0.5"
               >
                 <div className="space-y-3 rounded-xl border border-[#C7D3C0] bg-[#F7F4ED] p-4">
                   <div className="flex items-center justify-between gap-2">

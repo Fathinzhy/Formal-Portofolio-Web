@@ -79,34 +79,88 @@ export const OLIST_PIPELINE = [
   },
 ];
 
-export const SKILLS = [
+export type SkillIconKey =
+  | "python"
+  | "sql"
+  | "powerbi"
+  | "tableau"
+  | "excel"
+  | "seaborn"
+  | "colab"
+  | "github";
+
+export interface SkillItem {
+  icon: SkillIconKey;
+  badge: string;
+  badgeStyle: "dark" | "sage" | "gold";
+  title: string;
+  description: string;
+}
+
+export const SKILLS: SkillItem[] = [
   {
+    icon: "python",
     badge: "Python",
     badgeStyle: "dark",
-    title: "Pandas & EDA",
+    title: "Pandas & NumPy",
     description:
-      "Data cleaning, missing-value auditing, grain-safe table joins, and exploratory data analysis.",
+      "Data cleaning, preprocessing, missing-value auditing, and exploratory data analysis.",
   },
   {
+    icon: "sql",
     badge: "SQL",
     badgeStyle: "sage",
-    title: "Google BigQuery",
+    title: "BigQuery & MySQL",
     description:
-      "Structured analytical queries, CTEs, window functions, and multi-table aggregations.",
+      "Structured analytical queries, CTEs, window functions, and multi-table joins.",
   },
   {
+    icon: "powerbi",
     badge: "BI",
     badgeStyle: "gold",
     title: "Power BI",
     description:
-      "Star-schema data modeling, DAX measures, and executive-ready KPI performance dashboards.",
+      "Star-schema data modeling, DAX measures, and executive KPI performance dashboards.",
   },
   {
+    icon: "tableau",
     badge: "Viz",
     badgeStyle: "dark",
     title: "Tableau",
     description:
-      "Interactive trend visualizations, regional drilldowns, and clear business storytelling.",
+      "Interactive trend visualizations, regional drilldowns, and business storytelling.",
+  },
+  {
+    icon: "excel",
+    badge: "Spreadsheets",
+    badgeStyle: "sage",
+    title: "Excel & Google Sheets",
+    description:
+      "Pivot Tables, lookup formulas, GMV tracking, and structured operational reporting.",
+  },
+  {
+    icon: "seaborn",
+    badge: "PyViz",
+    badgeStyle: "gold",
+    title: "Matplotlib & Seaborn",
+    description:
+      "Statistical distribution plots, correlation heatmaps, and EDA visual diagnostics.",
+  },
+  {
+    icon: "colab",
+    badge: "Notebooks",
+    badgeStyle: "dark",
+    title: "Google Colab & Kaggle",
+    description:
+      "Reproducible notebook workflows, dataset exploration, and analytical prototyping.",
+  },
+  {
+    icon: "github",
+    badge: "Version Control",
+    badgeStyle: "sage",
+    title: "Git & GitHub",
+    description:
+      "Structured version control, reproducible project pipelines, and team collaboration.",
   },
 ];
 
