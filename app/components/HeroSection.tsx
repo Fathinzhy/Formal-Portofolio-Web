@@ -80,10 +80,6 @@ export default function HeroSection() {
           {/* Center Stacked Featured Project Card */}
           <div className="flex flex-col items-center md:col-span-6">
             <div className="relative w-full max-w-md">
-              <span className="hidden rotate-6 text-xs font-medium italic text-[#0B0909] sm:block sm:absolute sm:-right-24 sm:top-4">
-                &swarr; Featured Project
-              </span>
-
               <div className="mx-5 h-3 rounded-t-xl border border-b-0 border-[#8FA28A] bg-[#8FA28A]/35" />
               <div className="mx-2.5 h-3 rounded-t-xl border border-b-0 border-[#8FA28A] bg-[#C7D3C0]/70" />
 
