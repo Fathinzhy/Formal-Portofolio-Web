@@ -1,13 +1,74 @@
+"use client";
+
+import { useRef, useState } from "react";
 import { OLIST_MONTHLY_TREND, PROFILE } from "../data/portfolioData";
 
+const MAX_ORDERS = 7600;
+const OLIST_POINTS = OLIST_MONTHLY_TREND.map((d, i) => {
+  const x = 6 + (i * 208) / (OLIST_MONTHLY_TREND.length - 1);
+  const y = 42 - (d.orders / MAX_ORDERS) * 34;
+  return `${x.toFixed(1)},${y.toFixed(1)}`;
+}).join(" ");
+
+const FOOD_SPARK_POINTS = "6,34 42,26 78,24 114,16 150,28 186,10 214,8";
+
+const HERO_SLIDES = [
+  {
+    id: "food-prices",
+    title: "Indonesia Food Prices",
+    tools: "Python · Tableau",
+    metrics: [
+      { label: "Clean Rows", value: "140,891" },
+      { label: "Coverage", value: "34 Prov." },
+      { label: "Peak Gap", value: "+23.7%" },
+    ],
+    chartLabel: "Ramadan Chicken Shift (2020–2026)",
+    chartRight: "+5.3% median",
+    points: FOOD_SPARK_POINTS,
+  },
+  {
+    id: "olist",
+    title: "Olist Delivery Analytics",
+    tools: "Python · SQL · Power BI",
+    metrics: [
+      { label: "Orders", value: "99,441" },
+      { label: "On-Time", value: "93.23%" },
+      { label: "Score Gap", value: "-2.02 pts" },
+    ],
+    chartLabel: "Eligible Order Volume (2017–2018)",
+    chartRight: "96,470 delivered",
+    points: OLIST_POINTS,
+  },
+];
+
 export default function HeroSection() {
-  // Build SVG polyline points from real monthly order volume (max ~7544 -> scaled cleanly)
-  const maxOrders = 7600;
-  const chartPoints = OLIST_MONTHLY_TREND.map((d, i) => {
-    const x = 6 + (i * 208) / (OLIST_MONTHLY_TREND.length - 1);
-    const y = 42 - (d.orders / maxOrders) * 34;
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  }).join(" ");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const dragStartX = useRef<number | null>(null);
+
+  const slide = HERO_SLIDES[activeIndex];
+
+  function goPrev() {
+    setActiveIndex((prev) => (prev === 0 ? HERO_SLIDES.length - 1 : prev - 1));
+  }
+
+  function goNext() {
+    setActiveIndex((prev) => (prev === HERO_SLIDES.length - 1 ? 0 : prev + 1));
+  }
+
+  function handlePointerDown(x: number) {
+    dragStartX.current = x;
+  }
+
+  function handlePointerUp(x: number) {
+    if (dragStartX.current === null) return;
+    const delta = x - dragStartX.current;
+    dragStartX.current = null;
+    if (delta < -40) {
+      goNext();
+    } else if (delta > 40) {
+      goPrev();
+    }
+  }
 
   return (
     <section
@@ -52,7 +113,7 @@ export default function HeroSection() {
           </p>
         </div>
 
-        {/* Bottom Trio: Value Statement | Stacked Olist Card | Contact Stack */}
+        {/* Bottom Trio: Value Statement | Swipeable Stacked Card | Contact Stack */}
         <div className="mt-14 grid grid-cols-1 items-end gap-8 md:grid-cols-12">
           {/* Bottom Left */}
           <div className="space-y-3 text-left md:col-span-3">
@@ -77,45 +138,47 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Center Stacked Featured Project Card */}
+          {/* Center Swipeable Stacked Featured Project Deck */}
           <div className="flex flex-col items-center md:col-span-6">
-            <div className="relative w-full max-w-md">
+            <div
+              onPointerDown={(e) => handlePointerDown(e.clientX)}
+              onPointerUp={(e) => handlePointerUp(e.clientX)}
+              onTouchStart={(e) => handlePointerDown(e.touches[0].clientX)}
+              onTouchEnd={(e) => handlePointerUp(e.changedTouches[0].clientX)}
+              className="relative w-full max-w-md cursor-grab select-none active:cursor-grabbing"
+            >
               <div className="mx-5 h-3 rounded-t-xl border border-b-0 border-[#8FA28A] bg-[#8FA28A]/35" />
               <div className="mx-2.5 h-3 rounded-t-xl border border-b-0 border-[#8FA28A] bg-[#C7D3C0]/70" />
 
-              <a
-                href="#projects"
-                className="block rounded-2xl border border-[#8FA28A] bg-[#C7D3C0]/55 p-4 shadow-[0_14px_34px_-12px_rgba(11,9,9,0.16)] transition-transform duration-200 hover:-translate-y-0.5"
-              >
+              <div className="rounded-2xl border border-[#8FA28A] bg-[#C7D3C0]/55 p-4 shadow-[0_14px_34px_-12px_rgba(11,9,9,0.16)]">
                 <div className="space-y-3 rounded-xl border border-[#C7D3C0] bg-[#F7F4ED] p-4">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-playfair text-base font-bold text-[#0B0909]">
-                      Olist Delivery Analytics
+                      {slide.title}
                     </span>
                     <span className="rounded border border-[#C8A96B] bg-[#C8A96B]/25 px-2 py-0.5 font-mono text-xs text-[#0B0909]">
-                      Python · SQL · Power BI
+                      {slide.tools}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2 text-left">
-                    <div className="rounded-lg border border-[#C7D3C0] bg-white/85 p-2.5">
-                      <div className="text-xs text-[#525750]">Orders</div>
-                      <div className="text-sm font-bold text-[#0B0909]">99,441</div>
-                    </div>
-                    <div className="rounded-lg border border-[#C7D3C0] bg-white/85 p-2.5">
-                      <div className="text-xs text-[#525750]">On-Time</div>
-                      <div className="text-sm font-bold text-[#0B0909]">93.23%</div>
-                    </div>
-                    <div className="rounded-lg border border-[#C7D3C0] bg-white/85 p-2.5">
-                      <div className="text-xs text-[#525750]">Score Gap</div>
-                      <div className="text-sm font-bold text-[#0B0909]">-2.02 pts</div>
-                    </div>
+                    {slide.metrics.map((m) => (
+                      <div
+                        key={m.label}
+                        className="rounded-lg border border-[#C7D3C0] bg-white/85 p-2.5"
+                      >
+                        <div className="text-xs text-[#525750]">{m.label}</div>
+                        <div className="text-sm font-bold text-[#0B0909]">{m.value}</div>
+                      </div>
+                    ))}
                   </div>
 
                   <div>
                     <div className="mb-1 flex items-center justify-between text-xs text-[#525750]">
-                      <span>Eligible Order Volume (2017–2018)</span>
-                      <span className="font-mono font-semibold text-[#0B0909]">96,470 delivered</span>
+                      <span>{slide.chartLabel}</span>
+                      <span className="font-mono font-semibold text-[#0B0909]">
+                        {slide.chartRight}
+                      </span>
                     </div>
                     <svg viewBox="0 0 220 46" className="h-12 w-full overflow-visible">
                       <polyline
@@ -130,13 +193,65 @@ export default function HeroSection() {
                         strokeWidth="2.5"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        points={chartPoints}
+                        points={slide.points}
                       />
-                      <circle cx="214" cy="13.6" r="3.5" fill="#C8A96B" stroke="#0B0909" strokeWidth="1" />
+                      <circle
+                        cx="214"
+                        cy={slide.id === "food-prices" ? 8 : 13.6}
+                        r="3.5"
+                        fill="#C8A96B"
+                        stroke="#0B0909"
+                        strokeWidth="1"
+                      />
                     </svg>
                   </div>
                 </div>
-              </a>
+              </div>
+
+              {/* Swipe Controls & Indicator Dots */}
+              <div className="mt-3 flex items-center justify-between px-1 text-xs">
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  aria-label="Previous project"
+                  className="cursor-pointer rounded-md border border-[#C7D3C0] bg-white/80 px-2.5 py-1 font-medium text-[#0B0909] transition-colors hover:border-[#8FA28A]"
+                >
+                  &larr; Prev
+                </button>
+
+                <div className="flex items-center gap-1.5">
+                  {HERO_SLIDES.map((s, idx) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      aria-label={`Show ${s.title}`}
+                      className={`h-2 cursor-pointer rounded-full transition-all ${
+                        idx === activeIndex
+                          ? "w-6 bg-[#0B0909]"
+                          : "w-2 bg-[#8FA28A]/60 hover:bg-[#8FA28A]"
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <a
+                    href="#projects"
+                    className="font-semibold text-[#0B0909] underline decoration-[#C8A96B] underline-offset-4"
+                  >
+                    Open &darr;
+                  </a>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    aria-label="Next project"
+                    className="cursor-pointer rounded-md border border-[#C7D3C0] bg-white/80 px-2.5 py-1 font-medium text-[#0B0909] transition-colors hover:border-[#8FA28A]"
+                  >
+                    Next &rarr;
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
