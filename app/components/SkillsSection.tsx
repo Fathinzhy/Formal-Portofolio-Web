@@ -72,6 +72,45 @@ function SkillLogo({ type }: { type: SkillIconKey }): ReactNode {
   }
 }
 
+const WORKFLOW_STEPS = [
+  {
+    step: "01",
+    tag: "INGEST",
+    title: "Raw Multi-Table Data",
+    description: "Profile 9 relational source tables & schema keys.",
+    badgeClass: "bg-[#0B0909] text-[#F7F4ED]",
+    borderClass: "border-[#8FA28A]",
+    connectorColor: "text-[#8FA28A]",
+  },
+  {
+    step: "02",
+    tag: "AUDIT",
+    title: "Cleaning & Quality Gates",
+    description: "Normalize dates, log exceptions & deduplicate keys.",
+    badgeClass: "bg-[#8FA28A] text-[#0B0909]",
+    borderClass: "border-[#8FA28A]",
+    connectorColor: "text-[#8FA28A]",
+  },
+  {
+    step: "03",
+    tag: "ANALYZE",
+    title: "Grain-Safe Modeling & EDA",
+    description: "Aggregate facts separately, join safely & find patterns.",
+    badgeClass: "bg-[#C8A96B] text-[#0B0909]",
+    borderClass: "border-[#8FA28A]",
+    connectorColor: "text-[#C8A96B]",
+  },
+  {
+    step: "04",
+    tag: "DELIVER",
+    title: "Interactive BI Dashboard",
+    description: "Power BI star schema, DAX KPIs & decision insights.",
+    badgeClass: "bg-[#0B0909] text-[#C8A96B] border border-[#C8A96B]",
+    borderClass: "border-[#C8A96B]",
+    connectorColor: "",
+  },
+];
+
 export default function SkillsSection() {
   const badgeClasses: Record<string, string> = {
     dark: "bg-[#0B0909] text-[#F7F4ED]",
@@ -114,15 +153,40 @@ export default function SkillsSection() {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#C8A96B]/45 bg-[#0B0909] px-6 py-4 text-xs text-[#F7F4ED]">
-          <span className="font-semibold text-[#C8A96B]">End-to-End Workflow:</span>
-          <span>1. Raw Multi-Table Data</span>
-          <span className="text-[#8FA28A]" aria-hidden="true">-&gt;</span>
-          <span>2. Cleaning &amp; Quality Gates</span>
-          <span className="text-[#8FA28A]" aria-hidden="true">-&gt;</span>
-          <span>3. Grain-Safe Modeling &amp; EDA</span>
-          <span className="text-[#8FA28A]" aria-hidden="true">-&gt;</span>
-          <span>4. Interactive BI Dashboard</span>
+        {/* End-to-End Relational Workflow */}
+        <div className="space-y-3 pt-2">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-xs font-semibold text-[#8FA28A]">
+              END-TO-END WORKFLOW
+            </span>
+            <span className="font-mono text-xs text-[#5C615A]">Ingest -&gt; Deliver</span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {WORKFLOW_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className={`space-y-2 rounded-xl border ${item.borderClass} bg-white/90 p-4`}
+              >
+                <div className="flex items-center justify-between">
+                  <span
+                    className={`flex h-7 w-7 items-center justify-center rounded-full font-mono text-xs font-bold ${item.badgeClass}`}
+                  >
+                    {item.step}
+                  </span>
+                  <span className="font-mono text-xs font-semibold text-[#8FA28A]">
+                    {item.tag}
+                  </span>
+                </div>
+                <h3 className="font-playfair text-sm font-bold text-[#0B0909]">
+                  {item.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-[#525750]">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
