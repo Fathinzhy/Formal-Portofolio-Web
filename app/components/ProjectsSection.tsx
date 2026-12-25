@@ -5,12 +5,13 @@ import {
   OLIST_KPIS,
   OLIST_MONTHLY_TREND,
   OLIST_PIPELINE,
+  OLIST_RECOMMENDATIONS,
   PROFILE,
   PROJECTS,
 } from "../data/portfolioData";
 import OlistInteractiveDashboard from "./OlistInteractiveDashboard";
 
-const FILTERS = ["All", "Python", "SQL / BigQuery", "Power BI", "Tableau"];
+const FILTERS = ["All", "Python", "SQL / BigQuery", "Power BI"];
 
 export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -23,7 +24,6 @@ export default function ProjectsSection() {
       : PROJECTS.filter((p) => p.tools.includes(activeFilter));
 
   const flagship = visibleProjects.find((p) => p.featured);
-  const secondaryProjects = visibleProjects.filter((p) => !p.featured);
 
   return (
     <section id="projects" className="border-b border-[#C7D3C0]/80 bg-[#F7F4ED] px-5 py-16 sm:px-8 sm:py-20">
@@ -259,44 +259,31 @@ export default function ProjectsSection() {
             </div>
             </>
             )}
-          </div>
-        )}
 
-        {/* Secondary Project Cards */}
-        {secondaryProjects.length > 0 && (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {secondaryProjects.map((project) => (
-              <div
-                key={project.id}
-                className="flex flex-col justify-between space-y-4 rounded-2xl border border-[#C7D3C0] bg-white/80 p-6 transition-colors hover:border-[#8FA28A]"
-              >
-                <div className="space-y-2.5">
-                  <div className="font-mono text-xs font-semibold text-[#8FA28A]">
-                    {project.tag}
-                  </div>
-                  <h3 className="font-playfair text-xl font-bold text-[#0B0909]">
-                    {project.title}
-                  </h3>
-                  <p className="text-xs leading-relaxed text-[#525750]">{project.description}</p>
-                  <ul className="space-y-1 pt-1 text-xs text-[#3A3D38]">
-                    {project.highlights.map((h) => (
-                      <li key={h}>• {h}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5 pt-2">
-                  {project.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="rounded border border-[#C7D3C0] bg-[#F7F4ED] px-2.5 py-0.5 font-mono text-xs text-[#0B0909]"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
+            {/* Business Recommendations (Visible in both views) */}
+            <div className="space-y-3 rounded-xl border border-[#C8A96B] bg-[#F7F4ED] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4 className="font-playfair text-base font-bold text-[#0B0909]">
+                  Recommended Business Actions
+                </h4>
+                <span className="font-mono text-xs font-semibold text-[#8FA28A]">
+                  FROM INSIGHT TO DECISION
+                </span>
               </div>
-            ))}
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                {OLIST_RECOMMENDATIONS.map((rec) => (
+                  <div
+                    key={rec.title}
+                    className="rounded-lg border border-[#C7D3C0] bg-white/85 p-3.5"
+                  >
+                    <div className="text-xs font-bold text-[#0B0909]">{rec.title}</div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#525750]">
+                      {rec.action}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         )}
       </div>

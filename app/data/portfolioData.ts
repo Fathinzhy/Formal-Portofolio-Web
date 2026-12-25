@@ -164,47 +164,39 @@ export const SKILLS: SkillItem[] = [
   },
 ];
 
+export const OLIST_RECOMMENDATIONS = [
+  {
+    title: "Prioritize High-Impact Corridors",
+    action:
+      "Target RJ (659 excess late orders) for volume impact alongside high-rate states like MA (17.43%) rather than optimizing by rate alone.",
+  },
+  {
+    title: "Audit Fulfillment Stage Bottlenecks",
+    action:
+      "Break down seller-dispatch vs. carrier-transit delays across high-risk categories (Audio: 11.78%) and peak seasonal cohorts (March 2018: 18.96%).",
+  },
+  {
+    title: "Recalibrate Estimated Delivery Promises",
+    action:
+      "Adjust regional SLA buffers on long-haul routes and monitor post-intervention low-rating share (currently 62.36% on late orders vs. 9.23% on-time).",
+  },
+];
+
 export const PROJECTS: ProjectItem[] = [
   {
     id: "olist",
     tag: "FLAGSHIP CASE STUDY · E-COMMERCE BI",
     title: "Brazilian E-Commerce Public Dataset (Olist)",
-    subtitle: "Delivery Reliability & Customer Experience Analytics",
+    subtitle: "Delivery Reliability, Data Quality Gates & Customer Experience Analytics",
     description:
-      "End-to-end 4-notebook analytical pipeline evaluating 99,441 historical orders across 9 relational tables. Quantified how late deliveries (6.77%) drive a 2.02-point drop in customer review scores (2.27 vs 4.29) and isolated state, category, and monthly cohort hotspots for Power BI reporting.",
+      "End-to-end 4-notebook analytical pipeline evaluating 99,441 historical orders across 9 relational tables. Built automated data-quality gates and grain-safe joins, quantified how late deliveries (6.77%) drive a 2.02-point drop in customer review scores (2.27 vs 4.29), and delivered a Power BI star schema with targeted operational recommendations.",
     tools: ["Python", "SQL / BigQuery", "Power BI"],
     githubUrl: "https://github.com/Fathinzhy/olist-ecommerce-analysis",
     highlights: [
-      "Highest state late rate (n >= 500): MA at 17.43% (n=717)",
-      "Largest excess late-order volume: RJ with 659 excess orders",
+      "Automated quality gates & exception logs reconciling 9 relational CSVs without silent record drops",
+      "Highest state late rate (n >= 500): MA at 17.43%; largest excess volume: RJ with 659 excess late orders",
       "Peak cohort delay: March 2018 at 18.96% vs June 2018 at 1.16%",
     ],
     featured: true,
-  },
-  {
-    id: "sql-cohort",
-    tag: "PROJECT 02 · SQL & TABLEAU",
-    title: "Customer Retention & Cohort Revenue Analysis",
-    subtitle: "BigQuery SQL + Tableau Storytelling",
-    description:
-      "Structured SQL cohort segmentation and Tableau dashboard template designed to track repeat purchase behavior, average order value, and regional revenue concentration.",
-    tools: ["SQL / BigQuery", "Tableau"],
-    highlights: [
-      "CTE-based monthly retention cohorts & churn tracking",
-      "Interactive regional & category filter views",
-    ],
-  },
-  {
-    id: "python-eda",
-    tag: "PROJECT 03 · PYTHON EDA",
-    title: "Automated Data Quality & Profiling Pipeline",
-    subtitle: "Pandas Exception Reporting & Validation",
-    description:
-      "Reusable Python data auditing workflow that profiles schema completeness, flags duplicate keys, reconciles monetary totals, and exports clean analytical tables.",
-    tools: ["Python"],
-    highlights: [
-      "Automated pass/fail quality gates before modeling",
-      "Reproducible CSV exception logs for transparent auditing",
-    ],
   },
 ];
