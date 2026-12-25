@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import {
+  FOOD_PIPELINE,
+  FOOD_RECOMMENDATIONS,
   OLIST_KPIS,
   OLIST_MONTHLY_TREND,
   OLIST_PIPELINE,
@@ -9,12 +11,14 @@ import {
   PROFILE,
   PROJECTS,
 } from "../data/portfolioData";
+import FoodPricesDashboard from "./FoodPricesDashboard";
 import OlistInteractiveDashboard from "./OlistInteractiveDashboard";
 
-const FILTERS = ["All", "Python", "SQL / BigQuery", "Power BI"];
+const FILTERS = ["All", "Python", "SQL / BigQuery", "Power BI", "Tableau"];
 
 export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState("All");
+  const [foodView, setFoodView] = useState<"dashboard" | "overview">("dashboard");
   const [olistView, setOlistView] = useState<"dashboard" | "overview">("dashboard");
   const [selectedMonth, setSelectedMonth] = useState(OLIST_MONTHLY_TREND[8]); // 2018-03 peak
 
@@ -23,7 +27,8 @@ export default function ProjectsSection() {
       ? PROJECTS
       : PROJECTS.filter((p) => p.tools.includes(activeFilter));
 
-  const flagship = visibleProjects.find((p) => p.featured);
+  const foodProject = visibleProjects.find((p) => p.id === "food-prices");
+  const flagship = visibleProjects.find((p) => p.id === "olist");
 
   return (
     <section id="projects" className="border-b border-[#C7D3C0]/80 bg-[#F7F4ED] px-5 py-16 sm:px-8 sm:py-20">
@@ -57,6 +62,134 @@ export default function ProjectsSection() {
             })}
           </div>
         </div>
+
+        {/* Newest Case Study: Indonesia Food Price Monitor */}
+        {foodProject && (
+          <div className="space-y-6 rounded-2xl border border-[#8FA28A] bg-[#C7D3C0]/30 p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#C7D3C0] pb-4">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="rounded bg-[#0B0909] px-2.5 py-0.5 font-semibold text-[#C8A96B]">
+                  NEWEST CASE STUDY
+                </span>
+                <span className="font-mono text-[#525750]">Public Policy &amp; Retail BI</span>
+              </div>
+
+              <div className="flex items-center gap-1.5 rounded-lg border border-[#8FA28A] bg-[#F7F4ED] p-1 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setFoodView("dashboard")}
+                  className={`cursor-pointer rounded-md px-3 py-1 font-semibold transition-colors ${
+                    foodView === "dashboard"
+                      ? "bg-[#0B0909] text-[#F7F4ED]"
+                      : "text-[#525750] hover:text-[#0B0909]"
+                  }`}
+                >
+                  Interactive Explorer
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFoodView("overview")}
+                  className={`cursor-pointer rounded-md px-3 py-1 font-semibold transition-colors ${
+                    foodView === "overview"
+                      ? "bg-[#0B0909] text-[#F7F4ED]"
+                      : "text-[#525750] hover:text-[#0B0909]"
+                  }`}
+                >
+                  Case Study &amp; Pipeline
+                </button>
+              </div>
+            </div>
+
+            {foodView === "dashboard" ? (
+              <div className="space-y-4">
+                <div>
+                  <h3 className="font-playfair text-2xl font-bold text-[#0B0909] sm:text-3xl">
+                    {foodProject.title}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-[#525750]">
+                    Powered by your WFP processed star-schema exports (221 markets, 34 provinces, 2020–2026)
+                  </p>
+                </div>
+                <FoodPricesDashboard />
+              </div>
+            ) : (
+              <div className="space-y-6">
+                <div className="space-y-4">
+                  <div>
+                    <h3 className="font-playfair text-2xl font-bold text-[#0B0909] sm:text-3xl">
+                      {foodProject.title}
+                    </h3>
+                    <p className="mt-1 text-sm font-medium text-[#525750]">
+                      {foodProject.subtitle}
+                    </p>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[#3A3D38]">
+                    {foodProject.description}
+                  </p>
+                  <ul className="space-y-1.5 text-xs text-[#0B0909]">
+                    {foodProject.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C8A96B]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    {foodProject.tools.map((tool) => (
+                      <span
+                        key={tool}
+                        className="rounded border border-[#8FA28A] bg-[#F7F4ED] px-2.5 py-1 font-mono text-xs text-[#0B0909]"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {FOOD_PIPELINE.map((stage) => (
+                    <div
+                      key={stage.step}
+                      className="rounded-xl border border-[#C7D3C0] bg-white/75 p-3.5"
+                    >
+                      <div className="font-mono text-xs font-bold text-[#8FA28A]">
+                        STAGE {stage.step}
+                      </div>
+                      <div className="mt-1 text-xs font-bold text-[#0B0909]">{stage.name}</div>
+                      <div className="mt-1 text-xs leading-relaxed text-[#525750]">
+                        {stage.detail}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="space-y-3 rounded-xl border border-[#C8A96B] bg-[#F7F4ED] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4 className="font-playfair text-base font-bold text-[#0B0909]">
+                  Recommended Policy &amp; Supply Actions
+                </h4>
+                <span className="font-mono text-xs font-semibold text-[#8FA28A]">
+                  FROM INSIGHT TO DECISION
+                </span>
+              </div>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                {FOOD_RECOMMENDATIONS.map((rec) => (
+                  <div
+                    key={rec.title}
+                    className="rounded-lg border border-[#C7D3C0] bg-white/85 p-3.5"
+                  >
+                    <div className="text-xs font-bold text-[#0B0909]">{rec.title}</div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#525750]">
+                      {rec.action}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Flagship Olist Case Study */}
         {flagship && (

@@ -182,7 +182,63 @@ export const OLIST_RECOMMENDATIONS = [
   },
 ];
 
+export const FOOD_PIPELINE = [
+  {
+    step: "01",
+    name: "WFP Source Ingestion",
+    detail: "Downloaded 347,002 raw Indonesian retail food-price rows across 221 markets (Jan 2020 – Nov 2026).",
+  },
+  {
+    step: "02",
+    name: "8-Gate Quality Auditing",
+    detail: "Cleaned to 140,891 fact rows; flagged 16 market outliers in exceptions.csv without silent deletion.",
+  },
+  {
+    step: "03",
+    name: "Province & Ramadan Analysis",
+    detail: "Computed same-month provincial price premiums and 7-year Ramadan vs. non-Ramadan shifts.",
+  },
+  {
+    step: "04",
+    name: "Tableau Star Schema",
+    detail: "Exported dim_market, dim_commodity, dim_date, fact_prices, and Tableau-ready summary CSVs.",
+  },
+];
+
+export const FOOD_RECOMMENDATIONS = [
+  {
+    title: "Target Eastern Logistics Subsidies",
+    action:
+      "Prioritize cold-chain and inter-island shipping support for Maluku Utara (+23.7%), Papua (+23.2%), and Papua Barat (+18.4%), focusing on high-gap staples like shallots (+57.3%).",
+  },
+  {
+    title: "Pre-Position Poultry Before Ramadan",
+    action:
+      "Build regional chicken buffer stock 6–8 weeks ahead of Ramadan—chicken rose in 6 of 7 years (+5.3% median vs. 0.0% in other months).",
+  },
+  {
+    title: "Guard Against Methodology Shifts",
+    action:
+      "Keep June 2024 method-change and low-coverage flags active in Tableau filters so policy decisions are not skewed by thin-market months.",
+  },
+];
+
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: "food-prices",
+    tag: "NEWEST CASE STUDY · PUBLIC POLICY & RETAIL BI",
+    title: "Indonesia Food Price Monitor (WFP)",
+    subtitle: "Regional Staple Price Gaps & Ramadan Seasonality Analytics",
+    description:
+      "End-to-end 3-notebook Python & Tableau analytics pipeline auditing 347,002 World Food Programme records into 140,891 clean observations across 221 markets and 34 provinces (2020–2026). Quantified eastern Indonesia price premiums (+23.7% in Maluku Utara) and 7-year Ramadan price shifts (+5.3% on chicken).",
+    tools: ["Python", "Tableau"],
+    highlights: [
+      "Maluku Utara (+23.7%) and Papua (+23.2%) average highest above national median vs. Jawa Timur (-10.2%)",
+      "Chicken rose in 6 of 7 Ramadan periods (+5.3% median vs. 0.0% in other months); shallots fell in the last 4",
+      "8 / 8 automated data-quality gates passing with 16 unusual prices logged in exceptions.csv",
+    ],
+    featured: true,
+  },
   {
     id: "olist",
     tag: "FLAGSHIP CASE STUDY · E-COMMERCE BI",
